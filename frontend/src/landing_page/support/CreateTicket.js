@@ -32,7 +32,7 @@ function CreateTicket() {
         </div>
       
         <div className="col-3 p-5 mt-5 mb-5 ">
-          <h4 className=""><i class="fa fa-user" aria-hidden="true"></i>Your Zerodha Account
+          <h4 className=""><i class="fa fa-user" aria-hidden="true"></i>Your TradeFlow Account
           </h4>
           <a href="" style={{ textDecoration: "none", lineHeight: "2.5", fontSize:"14px" }}>
             Your Profile

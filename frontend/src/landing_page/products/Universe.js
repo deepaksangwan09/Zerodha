@@ -4,7 +4,7 @@ function Universe() {
   return (
     <div className="container">
       <div className="row mt-5 text-center">
-        <h1>The Zerodha Universe</h1>
+        <h1>The TradeFlow Universe</h1>
         <p>
           Extend your trading and investment experience even further with our
           partner platforms

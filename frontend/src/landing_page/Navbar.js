@@ -4,15 +4,15 @@ import { Link } from "react-router-dom";
 function Navbar() {
   return (
     <nav
-      class="navbar navbar-expand-lg border-bottom"
+      class="navbar navbar-expand-lg border-bottom fixed-top"
       style={{ backgroundColor: "#FFF" }}
     >
-      <div class="container p-2">
+      <div class="container ">
         <Link class="navbar-brand" to={"/"}>
           <img
-            src="media/images/logo.svg"
+            src="media/images/logo.jpg"
             alt="Logo"
-            style={{ width: "25%" }}
+            style={{  width: "18%", borderRadius:"3px" }}
           />
         </Link>
         <button
@@ -50,7 +50,7 @@ function Navbar() {
                 </Link>
               </li>
               <li class="nav-item">
-                <Link class="nav-link active" to="/support">
+                <Link class="nav-link active " to="/support">
                   Support
                 </Link>
               </li>
