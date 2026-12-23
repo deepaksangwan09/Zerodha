@@ -2,6 +2,9 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const express = require('express');
 
+const cookieParser = require("cookie-parser");
+const auth = require("./middleware/auth");
+
 const bodyParser = require("body-parser");
 const cors = require("cors");
 
@@ -14,12 +17,25 @@ const PORT = process.env.PORT || 3002;
 const MONGO_URL = process.env.MONGO_URL; 
 
 const app = express();
+app.set("trust proxy", 1);
 
-app.use(cors()); 
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    process.env.FRONTEND_URL,
+    process.env.DASHBOARD_URL,
+  ],
+  credentials: true,
+}));
+
+app.use(cookieParser());
+
 app.use(bodyParser.json());
 
+app.use("/auth", require("./routes/auth"));
 
-// app.get("/addHoldings", async (req, res) => {
+// app.get("/addHoldings", auth ,async (req, res) => {
 //   let tempHoldings = [
 //     {
 //       name: "BHARTIARTL",
@@ -204,18 +220,18 @@ app.get("/addPositions", async (req, res) => {
 });
 
 
-app.get("/allHoldings", async (req, res) => {
+app.get("/allHoldings",auth, async (req, res) => {
   let allHoldings = await HoldingsModel.find({});
   res.json(allHoldings);
 });
 
-app.get("/allPositions", async (req, res) => {
+app.get("/allPositions", auth, async (req, res) => {
   let allPositions = await PositionsModel.find({});
   res.json(allPositions);
 });
 
 
-app.post("/newOrder", async (req, res) => {
+app.post("/newOrder", auth, async (req, res) => {
   let newOrder = new OrdersModel({
     name: req.body.name, 
     qty:req.body.qty,
