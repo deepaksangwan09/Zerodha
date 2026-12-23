@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API, FRONTEND_URL } from "../config";
 
 function ProtectedRoute({ children }) {
   const [ok, setOk] = useState(false);
 
   useEffect(() => {
     axios
-      .get("http://localhost:3002/auth/me", { withCredentials: true })
+      .get(`${API}/auth/me`, { withCredentials: true })
       .then(() => setOk(true))
       .catch(() => {
-        window.location.href = "http://localhost:3000/signup";
+        window.location.href = `${FRONTEND_URL}/signup`;
       });
   }, []);
 

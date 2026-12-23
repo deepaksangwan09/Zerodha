@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { API, DASHBOARD_URL } from "../../config";
 
 function Signup() {
   const [isLogin, setIsLogin] = useState(false);
@@ -13,7 +14,7 @@ function Signup() {
     e.preventDefault();
     try {
       await axios.post(
-        `http://localhost:3002/auth/${isLogin ? "login" : "signup"}`,
+        `${API}/allHoldings`,
         form,
         { withCredentials: true }
       );

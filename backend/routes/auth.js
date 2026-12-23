@@ -4,9 +4,18 @@ const jwt = require("jsonwebtoken");
 const { UsersModel } = require("../model/UsersModel");
 const auth = require("../middleware/auth");
 
+const isProd = process.env.NODE_ENV === "production";
+const cookieOpts = {
+  httpOnly: true,
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
+  maxAge: 24 * 60 * 60 * 1000,
+};
+
+
 const giveToken = (res, user) => {
   const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "1d" });
-  res.cookie("token", token, { httpOnly: true, sameSite: "lax" }).json({ success: true });
+  res.cookie("token", token, cookieOpts).json({ success: true });
 };
 
 router.post("/signup", async (req, res) => {
@@ -19,13 +28,17 @@ router.post("/signup", async (req, res) => {
 });
 
 router.post("/login", async (req, res) => {
-  const { email, password } = req.body;
-  const user = await UsersModel.findOne({ email });
-  if (!user || !(await bcrypt.compare(password, user.password)))
-    return res.status(401).json({ message: "Wrong email or password" });
-  giveToken(res, user);
+  try {
+    const { email, password } = req.body;
+    const user = await UsersModel.findOne({ email });
+    if (!user || !(await bcrypt.compare(password, user.password)))
+      return res.status(401).json({ message: "Wrong email or password" });
+    giveToken(res, user);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Server error, try again" });
+  }
 });
-
 router.post("/logout", (req, res) => {
   res.clearCookie("token").json({ success: true });
 });
